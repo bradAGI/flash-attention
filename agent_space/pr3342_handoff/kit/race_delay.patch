@@ -1,0 +1,13 @@
+diff --git a/flash_attn/cute/flash_fwd_hd512_sm120.py b/flash_attn/cute/flash_fwd_hd512_sm120.py
+index c525dbf7..2907c84c 100644
+--- a/flash_attn/cute/flash_fwd_hd512_sm120.py
++++ b/flash_attn/cute/flash_fwd_hd512_sm120.py
+@@ -550,6 +550,8 @@ class FlashAttentionForwardHd512Sm120:
+                         sRed[row0, warp_nd] = lm0
+                         sRed[row1, warp_nd] = lm1
+                     cute.arch.barrier()
++                    if warp_nd == 1:  # DEBUG: hold this warp between the barrier and its read
++                        cute.arch.inline_ptx("nanosleep.u32 100000;", read_only_args=[])
+                     gm0 = cutlass.max(sRed[row0, 0], sRed[row0, 1])
+                     gm1 = cutlass.max(sRed[row1, 0], sRed[row1, 1])
+ 

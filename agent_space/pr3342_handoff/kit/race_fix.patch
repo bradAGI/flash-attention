@@ -1,0 +1,20 @@
+diff --git a/flash_attn/cute/flash_fwd_hd512_sm120.py b/flash_attn/cute/flash_fwd_hd512_sm120.py
+index c525dbf7..1c019f57 100644
+--- a/flash_attn/cute/flash_fwd_hd512_sm120.py
++++ b/flash_attn/cute/flash_fwd_hd512_sm120.py
+@@ -602,11 +602,11 @@ class FlashAttentionForwardHd512Sm120:
+                     rP.store(acc_S.load().to(self.dtype))
+                     cute.copy(st_p, smem_copy_P_st.retile(rP), taccPsP)
+                     if lane_idx % 4 == 0:
+-                        sRed[row0, warp_nd] = ls0
+-                        sRed[row1, warp_nd] = ls1
++                        sRed[row0, 2 + warp_nd] = ls0
++                        sRed[row1, 2 + warp_nd] = ls1
+                     cute.arch.barrier()
+-                    row_sum_0 += sRed[row0, 0] + sRed[row0, 1]
+-                    row_sum_1 += sRed[row1, 0] + sRed[row1, 1]
++                    row_sum_0 += sRed[row0, 2] + sRed[row0, 3]
++                    row_sum_1 += sRed[row1, 2] + sRed[row1, 3]
+ 
+                     # --- PV across 4 chunks of 128 (V_chunk0 is already in stage 0!) ---
+                     for c in cutlass.range_constexpr(self.num_chunks):
